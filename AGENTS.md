@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep content pages in TanStack file routes and the shared SOC shell/provider at the root, so all nine pages share monitoring state without resetting navigation.
+- Keep browser-only demo data in `src/features/shield` and typed external FastAPI reads in `src/services/security-api.ts`; Live mode must never fall back to demo data.
+- Use REST polling for the current external engine adapter and expose missing API data as unavailable; do not implement privileged Linux management in the browser.
+- Define semantic SOC colors and layout styles in `src/styles.css`, so the interface stays visually consistent across monitoring pages.

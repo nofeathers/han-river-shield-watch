@@ -1,23 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute } from '@tanstack/react-router';
+import { Dashboard } from '@/features/shield/dashboard';
+import { pageHead } from '@/features/shield/metadata';
+export const Route = createFileRoute('/')({ head: () => pageHead('보안 관제 대시보드','DDoS Shield 네트워크 트래픽, Random Forest 탐지 결과와 XDP 방화벽 통합 관제.'), component: Dashboard });
