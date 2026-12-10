@@ -24,5 +24,8 @@ export function initialDemo(now: number) {
 export function modeStats(mode: Mode, demo: Stats, live: Stats | null): Stats | null { return mode === 'demo' ? demo : live; }
 export function exportText(name: string, text: string, type = 'text/csv') { const url = URL.createObjectURL(new Blob(['\uFEFF' + text], { type: `${type};charset=utf-8` })); const a = document.createElement('a'); a.href = url; a.download = name; a.click(); URL.revokeObjectURL(url); }
 export function csv(rows: Record<string, unknown>[]) { if (!rows.length) return ''; const keys = Object.keys(rows[0] ?? {}); return [keys.join(','), ...rows.map(row => keys.map(k => `"${String(row[k] ?? '').replaceAll('"', '""')}"`).join(','))].join('\n'); }
+export function blockRows(blocks: Block[], tab: 'active' | 'history', now: number) {
+  return blocks.map(b => ({ ip: b.ip, classification: b.classification, blocked_at: new Date(b.blockedAt).toISOString(), expires_at: new Date(b.expiresAt).toISOString(), remaining_seconds: tab === 'active' ? remainingSeconds(b, now) : 0, dropped_packets: b.dropped, status: tab === 'active' ? '차단 중' : '해제됨' }));
+}
 export function clock(iso: string | number) { return new Date(iso).toLocaleTimeString('en-GB', { hour12: false, timeZone: 'Asia/Seoul' }); }
 export const number = (value: number | null | undefined) => value == null ? '—' : value.toLocaleString('en-US');

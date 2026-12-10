@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createBlock, DEFAULTS, initialDemo, MODEL, modeStats, remainingSeconds, UNKNOWN_STATUS, validIPv4 } from './data';
+import { blockRows, createBlock, csv, DEFAULTS, initialDemo, MODEL, modeStats, remainingSeconds, UNKNOWN_STATUS, validIPv4 } from './data';
 
 describe('Security reporting rules', () => {
   it('expires a default block after exactly 300 seconds', () => {
@@ -38,6 +38,16 @@ describe('Security reporting rules', () => {
     expect(DEFAULTS.captureCount).toBe(100);
     expect(DEFAULTS.trafficWindow).toBe(2);
     expect(DEFAULTS.banDuration).toBe(300);
+  });
+  it('exports the blocklist with the status shown for each tab', () => {
+    const block = createBlock('203.0.113.42', 1000, 300);
+    const active = blockRows([block], 'active', 1000);
+    const history = blockRows([block], 'history', 1000);
+    expect(active[0]?.status).toBe('차단 중');
+    expect(active[0]?.remaining_seconds).toBe(300);
+    expect(history[0]?.status).toBe('해제됨');
+    expect(history[0]?.remaining_seconds).toBe(0);
+    expect(csv(active).split('\n')[0]).toBe('ip,classification,blocked_at,expires_at,remaining_seconds,dropped_packets,status');
   });
   it('only accepts IPv4 sources for manual demo blocks', () => {
     expect(validIPv4('203.0.113.42')).toBe(true);
